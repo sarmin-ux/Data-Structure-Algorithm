@@ -1,1 +1,36 @@
+clude <stdio.h>
 
+#define MAX 50
+
+void displayElements(const int arr[], int size) {
+    int idx = 0;
+    printf("\nTraversing array elements:\n");
+    while (idx < size) {
+        printf("Index [%d] -> %d\n", idx, arr[idx]);
+        idx++;
+    }
+}
+
+int main() {
+    int list[MAX];
+    int total, k;
+
+    printf("Enter number of elements (1 to %d): ", MAX);
+    scanf("%d", &total);
+
+    if (total < 1 || total > MAX) {
+        printf("Invalid size! Please enter a value between 1 and %d.\n", MAX);
+        return 1;
+    }
+
+    printf("Enter %d integer values:\n", total);
+    for (k = 0; k < total; k++) {
+        printf("Element %d: ", k + 1);
+        scanf("%d", &list[k]);
+    }
+
+    displayElements(list, total);
+
+    printf("Total elements traversed: %d\n", total);
+    return 0;
+}
