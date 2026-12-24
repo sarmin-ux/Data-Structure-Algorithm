@@ -1,0 +1,92 @@
+#include <stdio.h>
+
+#define CAPACITY 100
+
+void printArray(const int nums[], int len) {
+    int i;
+    if (len == 0) {
+        printf("[Empty Array]\n");
+        return;
+    }
+    for (i = 0; i < len; i++) {
+        printf("%d ", nums[i]);
+    }
+    printf("\n");
+}
+
+void insertAtPos(int nums[], int *len, int pos, int value) {
+    int i;
+    if (*len >= CAPACITY) {
+        printf("Insertion failed: Array is full.\n");
+        return;
+    }
+    if (pos < 1 || pos > *len + 1) {
+        printf("Insertion failed: Invalid position %d.\n", pos);
+        return;
+    }
+
+    for (i = *len; i >= pos; i--) {
+        nums[i] = nums[i - 1];
+    }
+    nums[pos - 1] = value;
+    (*len)++;
+    printf("Inserted %d at position %d.\n", value, pos);
+}
+
+void removeAtPos(int nums[], int *len, int pos) {
+    int i, deleted;
+    if (*len <= 0) {
+        printf("Deletion failed: Array is empty.\n");
+        return;
+    }
+    if (pos < 1 || pos > *len) {
+        printf("Deletion failed: Invalid position %d.\n", pos);
+        return;
+    }
+
+    deleted = nums[pos - 1];
+    for (i = pos - 1; i < *len - 1; i++) {
+        nums[i] = nums[i + 1];
+    }
+    (*len)--;
+    printf("Deleted element %d from position %d.\n", deleted, pos);
+}
+
+int main() {
+    int nums[CAPACITY];
+    int len, i, insPos, insVal, delPos;
+
+    printf("Enter initial number of elements (1 to %d): ", CAPACITY);
+    scanf("%d", &len);
+
+    if (len < 1 || len > CAPACITY) {
+        printf("Invalid array size!\n");
+        return 1;
+    }
+
+    printf("Enter %d elements:\n", len);
+    for (i = 0; i < len; i++) {
+        scanf("%d", &nums[i]);
+    }
+
+    printf("\nOriginal array: ");
+    printArray(nums, len);
+
+    printf("\nEnter position to insert (1 to %d): ", len + 1);
+    scanf("%d", &insPos);
+    printf("Enter value to insert: ");
+    scanf("%d", &insVal);
+
+    insertAtPos(nums, &len, insPos, insVal);
+    printf("Array after insertion: ");
+    printArray(nums, len);
+
+    printf("\nEnter position to delete (1 to %d): ", len);
+    scanf("%d", &delPos);
+
+    removeAtPos(nums, &len, delPos);
+    printf("Array after deletion: ");
+    printArray(nums, len);
+
+    return 0;
+}
