@@ -1,0 +1,83 @@
+#include <stdio.h>
+
+#define LIMIT 5
+
+typedef struct {
+    int items[LIMIT];
+    int top;
+} Stack;
+
+void initStack(Stack *s) {
+    s->top = -1;
+}
+
+void pushItem(Stack *s, int val) {
+    if (s->top == LIMIT - 1) {
+        printf("Stack Overflow! Cannot add %d.\n", val);
+        return;
+    }
+    s->top++;
+    s->items[s->top] = val;
+    printf("Added %d to the stack.\n", val);
+}
+
+void popItem(Stack *s) {
+    int removed;
+    if (s->top == -1) {
+        printf("Stack Underflow! No element to remove.\n");
+        return;
+    }
+    removed = s->items[s->top];
+    s->top--;
+    printf("Removed %d from the stack.\n", removed);
+}
+
+void showStack(const Stack *s) {
+    int i;
+    if (s->top == -1) {
+        printf("Stack is currently empty.\n");
+        return;
+    }
+    printf("Stack elements (top to bottom):\n");
+    for (i = s->top; i >= 0; i--) {
+        printf("| %d |\n", s->items[i]);
+    }
+}
+
+int main() {
+    Stack myStack;
+    int choice, value;
+
+    initStack(&myStack);
+
+    do {
+        printf("\n--- Stack Menu ---\n");
+        printf("1. Push (Add)\n");
+        printf("2. Pop (Remove)\n");
+        printf("3. Display Stack\n");
+        printf("4. Exit\n");
+        printf("Select option: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter integer to push: ");
+                scanf("%d", &value);
+                pushItem(&myStack, value);
+                break;
+            case 2:
+                popItem(&myStack);
+                break;
+            case 3:
+                showStack(&myStack);
+                break;
+            case 4:
+                printf("Exiting program.\n");
+                break;
+            default:
+                printf("Invalid option! Please choose 1 to 4.\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}
