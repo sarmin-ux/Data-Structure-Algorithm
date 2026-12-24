@@ -1,4 +1,4 @@
-[4:29 am, 23/12/2026] Fd Nahid: #include <stdio.h>
+ #include <stdio.h>
 
 int main() {
     float num1, num2;
