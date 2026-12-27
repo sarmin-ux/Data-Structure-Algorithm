@@ -1,0 +1,85 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void displayArray(const int *arr, int size) {
+    int i;
+    for (i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+void mergeHalves(int *arr, int *buffer, int low, int mid, int high) {
+    int leftIdx = low;
+    int rightIdx = mid + 1;
+    int bufIdx = low;
+    int k;
+
+    while (leftIdx <= mid && rightIdx <= high) {
+        if (arr[leftIdx] <= arr[rightIdx]) {
+            buffer[bufIdx++] = arr[leftIdx++];
+        } else {
+            buffer[bufIdx++] = arr[rightIdx++];
+        }
+    }
+
+    while (leftIdx <= mid) {
+        buffer[bufIdx++] = arr[leftIdx++];
+    }
+
+    while (rightIdx <= high) {
+        buffer[bufIdx++] = arr[rightIdx++];
+    }
+
+    for (k = low; k <= high; k++) {
+        arr[k] = buffer[k];
+    }
+}
+
+void mergeSortAsc(int *arr, int *buffer, int low, int high) {
+    if (low < high) {
+        int mid = low + (high - low) / 2;
+        mergeSortAsc(arr, buffer, low, mid);
+        mergeSortAsc(arr, buffer, mid + 1, high);
+        mergeHalves(arr, buffer, low, mid, high);
+    }
+}
+
+int main() {
+    int size, i;
+    int *elements, *buffer;
+
+    printf("Enter total number of elements: ");
+    scanf("%d", &size);
+
+    if (size <= 0) {
+        printf("Invalid input! Size must be positive.\n");
+        return 1;
+    }
+
+    elements = (int *)malloc((size_t)size * sizeof(int));
+    buffer = (int *)malloc((size_t)size * sizeof(int));
+    if (elements == NULL || buffer == NULL) {
+        printf("Memory allocation failed!\n");
+        free(elements);
+        free(buffer);
+        return 1;
+    }
+
+    printf("Enter %d integer values:\n", size);
+    for (i = 0; i < size; i++) {
+        scanf("%d", &elements[i]);
+    }
+
+    printf("\nOriginal array: ");
+    displayArray(elements, size);
+
+    mergeSortAsc(elements, buffer, 0, size - 1);
+
+    printf("Sorted array (ascending): ");
+    displayArray(elements, size);
+
+    free(elements);
+    free(buffer);
+    return 0;
+}
