@@ -1,0 +1,76 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void printValues(const int *arr, int n) {
+    int i;
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int partitionLomutoDesc(int *arr, int low, int high) {
+    int pivot = arr[high];
+    int boundary = low - 1;
+    int scan, temp;
+
+    for (scan = low; scan < high; scan++) {
+        if (arr[scan] >= pivot) {
+            boundary++;
+            temp = arr[boundary];
+            arr[boundary] = arr[scan];
+            arr[scan] = temp;
+        }
+    }
+
+    temp = arr[boundary + 1];
+    arr[boundary + 1] = arr[high];
+    arr[high] = temp;
+
+    return boundary + 1;
+}
+
+void quickSortDesc(int *arr, int low, int high, int *calls) {
+    (*calls)++;
+    if (low < high) {
+        int pivotIdx = partitionLomutoDesc(arr, low, high);
+        quickSortDesc(arr, low, pivotIdx - 1, calls);
+        quickSortDesc(arr, pivotIdx + 1, high, calls);
+    }
+}
+
+int main() {
+    int n, i, totalCalls = 0;
+    int *dataset;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    if (n <= 0) {
+        printf("Invalid count! Enter a positive integer.\n");
+        return 1;
+    }
+
+    dataset = (int *)malloc((size_t)n * sizeof(int));
+    if (dataset == NULL) {
+        printf("Memory allocation failed!\n");
+        return 1;
+    }
+
+    printf("Enter %d integer values:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &dataset[i]);
+    }
+
+    printf("\nUnsorted array: ");
+    printValues(dataset, n);
+
+    quickSortDesc(dataset, 0, n - 1, &totalCalls);
+
+    printf("Sorted array (descending): ");
+    printValues(dataset, n);
+    printf("Total recursive calls: %d\n", totalCalls);
+
+    free(dataset);
+    return 0;
+}
