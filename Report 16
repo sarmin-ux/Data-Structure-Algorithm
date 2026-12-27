@@ -1,0 +1,81 @@
+#include <stdio.h>
+
+#define MAX_LEN 100
+
+void printArray(const int arr[], int n) {
+    int i;
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+void mergeDesc(int arr[], int temp[], int leftStart, int mid, int rightEnd) {
+    int i = leftStart;
+    int j = mid + 1;
+    int k = leftStart;
+
+    while (i <= mid && j <= rightEnd) {
+        if (arr[i] >= arr[j]) {
+            temp[k++] = arr[i++];
+        } else {
+            temp[k++] = arr[j++];
+        }
+    }
+
+    while (i <= mid) {
+        temp[k++] = arr[i++];
+    }
+
+    while (j <= rightEnd) {
+        temp[k++] = arr[j++];
+    }
+
+    for (i = leftStart; i <= rightEnd; i++) {
+        arr[i] = temp[i];
+    }
+}
+
+void iterativeMergeSortDesc(int arr[], int n) {
+    int temp[MAX_LEN];
+    int width, leftStart, mid, rightEnd;
+
+    for (width = 1; width < n; width *= 2) {
+        for (leftStart = 0; leftStart < n - width; leftStart += 2 * width) {
+            mid = leftStart + width - 1;
+            rightEnd = leftStart + 2 * width - 1;
+            if (rightEnd >= n) {
+                rightEnd = n - 1;
+            }
+            mergeDesc(arr, temp, leftStart, mid, rightEnd);
+        }
+    }
+}
+
+int main() {
+    int scores[MAX_LEN];
+    int n, i;
+
+    printf("Enter number of elements (1 to %d): ", MAX_LEN);
+    scanf("%d", &n);
+
+    if (n < 1 || n > MAX_LEN) {
+        printf("Invalid array size!\n");
+        return 1;
+    }
+
+    printf("Enter %d integer values:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &scores[i]);
+    }
+
+    printf("\nUnsorted array: ");
+    printArray(scores, n);
+
+    iterativeMergeSortDesc(scores, n);
+
+    printf("Sorted array (descending): ");
+    printArray(scores, n);
+
+    return 0;
+}
