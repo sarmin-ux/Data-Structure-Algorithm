@@ -1,0 +1,70 @@
+   #include <stdio.h>
+
+#define MAX_ITEMS 100
+
+void swapValues(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void printArray(const int arr[], int size) {
+    int i;
+    for (i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+void bubbleSortAscending(int arr[], int size, int *passes, int *swaps) {
+    int pass, j, swapped;
+    *passes = 0;
+    *swaps = 0;
+
+    for (pass = 0; pass < size - 1; pass++) {
+        swapped = 0;
+        (*passes)++;
+
+        for (j = 0; j < size - 1 - pass; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swapValues(&arr[j], &arr[j + 1]);
+                (*swaps)++;
+                swapped = 1;
+            }
+        }
+
+        if (!swapped) {
+            break;
+        }
+    }
+}
+
+int main() {
+    int numbers[MAX_ITEMS];
+    int size, i, totalPasses, totalSwaps;
+
+    printf("Enter number of elements (1 to %d): ", MAX_ITEMS);
+    scanf("%d", &size);
+
+    if (size < 1 || size > MAX_ITEMS) {
+        printf("Invalid array size!\n");
+        return 1;
+    }
+
+    printf("Enter %d integer values:\n", size);
+    for (i = 0; i < size; i++) {
+        scanf("%d", &numbers[i]);
+    }
+
+    printf("\nOriginal array: ");
+    printArray(numbers, size);
+
+    bubbleSortAscending(numbers, size, &totalPasses, &totalSwaps);
+
+    printf("Sorted array (ascending): ");
+    printArray(numbers, size);
+    printf("Total passes executed: %d\n", totalPasses);
+    printf("Total swaps performed: %d\n", totalSwaps);
+
+    return 0;
+}
