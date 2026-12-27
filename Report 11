@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void showLine(const int *arr, int n) {
+    int i;
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+void bubbleSortDescending(int *arr, int n) {
+    int bound = n - 1;
+    int pass = 0;
+    int swapped = 1;
+    int k, temp;
+
+    while (swapped && bound > 0) {
+        swapped = 0;
+        pass++;
+
+        for (k = 0; k < bound; k++) {
+            if (arr[k] < arr[k + 1]) {
+                temp = arr[k];
+                arr[k] = arr[k + 1];
+                arr[k + 1] = temp;
+                swapped = 1;
+            }
+        }
+
+        printf("After pass %d: ", pass);
+        showLine(arr, n);
+        bound--;
+    }
+}
+
+int main() {
+    int n, i;
+    int *values;
+
+    printf("Enter total number of elements: ");
+    scanf("%d", &n);
+
+    if (n <= 0) {
+        printf("Please enter a positive number of elements.\n");
+        return 1;
+    }
+
+    values = (int *)malloc((size_t)n * sizeof(int));
+    if (values == NULL) {
+        printf("Memory allocation failed!\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &values[i]);
+    }
+
+    printf("\nInput array: ");
+    showLine(values, n);
+
+    printf("\nSorting steps:\n");
+    bubbleSortDescending(values, n);
+
+    printf("\nFinal sorted array (descending): ");
+    showLine(values, n);
+
+    free(values);
+    return 0;
+}
