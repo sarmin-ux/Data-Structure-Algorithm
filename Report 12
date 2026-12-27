@@ -1,0 +1,75 @@
+#include <stdio.h>
+
+#define MAX_EL 100
+
+void swapInt(int *x, int *y) {
+    int tmp = *x;
+    *x = *y;
+    *y = tmp;
+}
+
+int partitionHoare(int arr[], int low, int high) {
+    int pivot = arr[low + (high - low) / 2];
+    int i = low - 1;
+    int j = high + 1;
+
+    while (1) {
+        do {
+            i++;
+        } while (arr[i] < pivot);
+
+        do {
+            j--;
+        } while (arr[j] > pivot);
+
+        if (i >= j) {
+            return j;
+        }
+
+        swapInt(&arr[i], &arr[j]);
+    }
+}
+
+void quickSortAsc(int arr[], int low, int high) {
+    if (low < high) {
+        int split = partitionHoare(arr, low, high);
+        quickSortAsc(arr, low, split);
+        quickSortAsc(arr, split + 1, high);
+    }
+}
+
+void displayList(const int arr[], int count) {
+    int i;
+    for (i = 0; i < count; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    int list[MAX_EL];
+    int count, i;
+
+    printf("Enter number of elements (1 to %d): ", MAX_EL);
+    scanf("%d", &count);
+
+    if (count < 1 || count > MAX_EL) {
+        printf("Invalid array size!\n");
+        return 1;
+    }
+
+    printf("Enter %d integer values:\n", count);
+    for (i = 0; i < count; i++) {
+        scanf("%d", &list[i]);
+    }
+
+    printf("\nBefore sorting: ");
+    displayList(list, count);
+
+    quickSortAsc(list, 0, count - 1);
+
+    printf("After sorting (ascending): ");
+    displayList(list, count);
+
+    return 0;
+}
