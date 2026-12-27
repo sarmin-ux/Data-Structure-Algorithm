@@ -1,0 +1,91 @@
+#include <stdio.h>
+
+#define MAX_Q 5
+
+typedef struct {
+    int data[MAX_Q];
+    int front;
+    int rear;
+    int count;
+} Queue;
+
+void initQueue(Queue *q) {
+    q->front = 0;
+    q->rear = -1;
+    q->count = 0;
+}
+
+void enqueueItem(Queue *q, int item) {
+    if (q->count == MAX_Q) {
+        printf("Queue Overflow! Cannot insert %d.\n", item);
+        return;
+    }
+    q->rear = (q->rear + 1) % MAX_Q;
+    q->data[q->rear] = item;
+    q->count++;
+    printf("Inserted %d into the queue.\n", item);
+}
+
+void dequeueItem(Queue *q) {
+    int removed;
+    if (q->count == 0) {
+        printf("Queue Underflow! Queue is empty.\n");
+        return;
+    }
+    removed = q->data[q->front];
+    q->front = (q->front + 1) % MAX_Q;
+    q->count--;
+    printf("Deleted %d from the queue.\n", removed);
+}
+
+void printQueue(const Queue *q) {
+    int i, pos;
+    if (q->count == 0) {
+        printf("Queue is currently empty.\n");
+        return;
+    }
+    printf("Queue elements (front to rear): ");
+    for (i = 0; i < q->count; i++) {
+        pos = (q->front + i) % MAX_Q;
+        printf("%d ", q->data[pos]);
+    }
+    printf("\n");
+}
+
+int main() {
+    Queue q;
+    int option, val;
+
+    initQueue(&q);
+
+    do {
+        printf("\n=== Queue Menu ===\n");
+        printf("1. Insert (Enqueue)\n");
+        printf("2. Delete (Dequeue)\n");
+        printf("3. Display Queue\n");
+        printf("4. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &option);
+
+        switch (option) {
+            case 1:
+                printf("Enter value to insert: ");
+                scanf("%d", &val);
+                enqueueItem(&q, val);
+                break;
+            case 2:
+                dequeueItem(&q);
+                break;
+            case 3:
+                printQueue(&q);
+                break;
+            case 4:
+                printf("Program terminated.\n");
+                break;
+            default:
+                printf("Invalid choice! Select between 1 and 4.\n");
+        }
+    } while (option != 4);
+
+    return 0;
+}
